@@ -34,7 +34,7 @@ npm install
 npm start
 ```
 
-The API keys for OpenWeatherMap and NewsAPI are written in the components; replace them with your own. For the history, create the database with the scripts in `SQL/` and run the backend at `https://localhost:44378`.
+Copy `.env.example` to `.env` and set `REACT_APP_OPENWEATHER_KEY` (OpenWeatherMap) and `REACT_APP_NEWSAPI_KEY` (NewsAPI). For the history, create the database with the scripts in `SQL/` and run the backend at `https://localhost:44378`.
 
 ## Structure
 

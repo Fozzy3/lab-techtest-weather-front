@@ -9,7 +9,7 @@ export default function Card(mensaje){
 
     useEffect( () => {
               let traerApi = async() => {
-                  await axios.get(`https://newsapi.org/v2/everything?q=${mensaje.ciudad}&apiKey=9548ac7273b243a7bf6baacdf72c5cb6`)
+                  await axios.get(`https://newsapi.org/v2/everything?q=${mensaje.ciudad}&apiKey=${process.env.REACT_APP_NEWSAPI_KEY}`)
                  .then(res => {
                              const aux = res.data.articles;
                              setAuthor(aux)

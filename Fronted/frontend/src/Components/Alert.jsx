@@ -10,7 +10,7 @@ export default  function Example(mensaje) {
     const [weather, setWeather] = useState([]);
 
         useEffect( async() => {
-             await axios.get(`https://api.openweathermap.org/data/2.5/weather?q=${mensaje.ciudad}&appid=dbf16ad10e6191d9e557dce0d336a1e5`)
+             await axios.get(`https://api.openweathermap.org/data/2.5/weather?q=${mensaje.ciudad}&appid=${process.env.REACT_APP_OPENWEATHER_KEY}`)
             .then(res => {
               const weather = res.data;
               setWeather(weather)

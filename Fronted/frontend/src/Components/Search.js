@@ -17,7 +17,7 @@ export const Search = (props) => {
     name = datos.buscarCiudad
   const enviarDatos = async (event) => {
       event.preventDefault()
-      await axios.get(`https://api.openweathermap.org/data/2.5/weather?q=${datos.buscarCiudad}&appid=dbf16ad10e6191d9e557dce0d336a1e5`)
+      await axios.get(`https://api.openweathermap.org/data/2.5/weather?q=${datos.buscarCiudad}&appid=${process.env.REACT_APP_OPENWEATHER_KEY}`)
       .then(function (res){
         const data = res.data;
         setWeather(data)
