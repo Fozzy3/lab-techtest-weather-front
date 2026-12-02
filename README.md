@@ -1,24 +1,53 @@
-# Prueba Tecnica
+<p align="center"><img src="docs/assets/banner.svg" width="100%" alt="Weather and News: Weather and news for any city, in React"></p>
 
+The front end of a technical test from late 2021: a React page that shows the current weather and recent news for any city, and keeps a history of searched cities in SQL Server through a .NET API. The backend lives in [lab-techtest-weather-api](https://github.com/Fozzy3/lab-techtest-weather-api). Made by Carlos Mora.
 
-Ha sido una aplicacion dedicada a mostrar las nmoticias y caracteristicas basicas del clima de cualquier pais deseado.
+> **Status:** finished in 2021. Kept as an archive; not maintained.
 
-Fronted: React
-Backend: .Net
-BD: SQL
+## What it does
 
-El Backend de la actual aplicacion se puede encontar en el sigueinre repositorio: https://github.com/Fozzy3/ApiClima
+- Shows eight preset cities (Bogotá, New York, London, Paris, Tokyo, Berlin, Singapore, Cairo) plus the last one searched.
+- For each city, a "Weather and News" button opens a modal with the description, wind speed, temperature in °C and icon from OpenWeatherMap.
+- The same modal lists news cards about the city from NewsAPI, each linking to the full article.
+- Searching a city sends it, with the date, to the backend; "Ver historial" in the footer shows the saved searches in a table.
+- Weather and news work without the backend; only the history needs it.
 
-#Iniciacion
+```mermaid
+flowchart LR
+  R[React app] -->|weather| W[OpenWeatherMap]
+  R -->|news| N[NewsAPI]
+  R -->|GET / POST /api/usuario| A[.NET Web API]
+  A --> D[(SQL Server)]
+```
 
-## cd frontend
+## Stack
 
-Lo primero al clonar el respositorio es acceder a la carpeta interna donde se encuentra el proyecto en general
+React 17 (Create React App) · React Bootstrap · Axios · Font Awesome · OpenWeatherMap · NewsAPI · SQL Server scripts
 
-## npm install
+## Run it
 
-Puesto que usamos diversos paquetes para la creacion de la web, debemos instalarlos
+Untested since 2021. From `Fronted/frontend/package.json`:
 
-## npm start
+```bash
+cd Fronted/frontend
+npm install
+npm start
+```
 
-Iniciamos el aplicativo en local, cabe recalcar que este funcionara en su mayoria sin la necesidad de tener el backend activo, pero no la funcion de mostrar y guardar el historial, no estara activo.
+The API keys for OpenWeatherMap and NewsAPI are written in the components; replace them with your own. For the history, create the database with the scripts in `SQL/` and run the backend at `https://localhost:44378`.
+
+## Structure
+
+```
+Fronted/frontend/
+  public/             HTML shell and normalize.css
+  src/App.js          page layout, preset cities, saves searches
+  src/Components/     Search, Alert (weather modal), Card (news), Footer (history)
+  src/assets/         fonts and icon
+SQL/                  database, table and stored procedures for the backend
+ApiClima              submodule link to the backend (no .gitmodules, so it does not clone)
+```
+
+## Credits
+
+Carlos Mora.
